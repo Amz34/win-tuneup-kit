@@ -12,12 +12,12 @@ Operational SOP for running safe, attended remote Windows optimization sessions 
 ## 2. Live Session SOP
 
 1. **Connect** via attended RustDesk / Quick Assist session. Never install a persistent unattended agent unless explicitly contracted for ongoing IT support.
-2. **Capture BEFORE Report**: Run `scripts/1_diagnose_readonly.ps1` and review findings together (free space, disk health, startup bloat, pending reboots, reclaimable temp size).
-3. **Preview Changes**: Run `scripts/2_safe_optimize.ps1` (DryRun) and confirm which optional steps (`-RunIntegrityChecks`, `-RunTrim`) to run.
-4. **Apply Safe Tune-Up**: Run `scripts/2_safe_optimize.ps1 -Apply` (with owner watching). Review `winget upgrade` output and update only approved apps.
-5. **Windows Download / Upgrade Assist (Stage 3)**: Run `scripts/3_windows_upgrade_prep.ps1` (add `-ExportDrivers` if reinstalling). Verify BitLocker recovery key is saved before any OS/BIOS change. Use ONLY official Microsoft links printed by the script.
-6. **Capture AFTER Report**: Re-run `scripts/1_diagnose_readonly.ps1` to document recovered disk space and clean status.
-7. **Clean Exit**: Disconnect session, delete any temporary kit folder if the client prefers, and remind them to close RustDesk / Quick Assist.
+2. **Capture BEFORE Report**: Run `scripts/1_diagnose_readonly.ps1` using `-NoProfile -Scope Process -ExecutionPolicy Bypass` and save the JSON path for the Before/After zero-degradation check. Review findings together (free space, disk health, Defender status, battery, startup bloat, pending reboots).
+3. **Preview Changes**: Run `scripts/2_safe_optimize.ps1` (DryRun) and confirm which optional steps (`-RunIntegrityChecks`, `-RunTrim`) to run. Keep charger plugged in for DISM/SFC.
+4. **Apply Safe Tune-Up**: Run `scripts/2_safe_optimize.ps1 -Apply` (with owner watching). Age-safe cleanup skips active temp files `<24h` old. Permission/policy blocks log `SKIPPED` cleanly — never weaken Defender, SmartScreen, UAC, or corporate policies. Review `winget upgrade` output and update only approved apps.
+5. **Windows Download / Upgrade Assist (Stage 3)**: Run `scripts/3_windows_upgrade_prep.ps1` (add `-ExportDrivers` if reinstalling and `>=3 GB` free). Verify BitLocker recovery key is saved before any OS/BIOS change. Use ONLY official Microsoft links printed by the script.
+6. **Verify Zero Degradation (AFTER Report)**: Re-run `scripts/1_diagnose_readonly.ps1 -CompareWith <BEFORE.json>` to confirm disk free space, RAM, Defender Real-Time status, and power plan did not degrade.
+7. **Clean Exit**: Disconnect session, delete any temporary kit folder if the client prefers, and remind them to close RustDesk / Quick Assist. Note rollback path (`Win+R` → `rstrui.exe` → `WinTuneUpKit_PreOptimize`).
 
 ## 3. Before / After Case Study Template
 
