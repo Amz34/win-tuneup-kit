@@ -10,7 +10,7 @@ Safe, crash-proof, transparent, MIT-licensed Windows diagnostic, optimization, a
 - **Active-app protection:** Only removes temp files **older than 24 hours** (`-MinAgeHours 24`) inside allowlisted `\Temp` directories.
 - **Battery & free-space guards:** Skips heavy `DISM`/`SFC` when unplugged below 30% battery or when `C:` has `< 5 GB` free; checks `>= 3 GB` free before driver exports.
 - **Verifiable Before/After check:** Run `1_diagnose_readonly.ps1 -CompareWith <BEFORE.json>` to confirm free disk space, RAM, Defender state, and power plan did not degrade.
-- **Least-privilege execution:** Always pass `-NoProfile -Scope Process -ExecutionPolicy Bypass` (temporary for that single command only — **never** run `Set-ExecutionPolicy Unrestricted` permanently).
+- **Least-privilege execution:** Always pass `powershell -NoProfile -ExecutionPolicy Bypass -File ...` (temporary for that single `powershell.exe` process only — **never** run `Set-ExecutionPolicy Unrestricted` permanently).
 
 ## Included Scripts
 
@@ -24,19 +24,19 @@ Safe, crash-proof, transparent, MIT-licensed Windows diagnostic, optimization, a
 
 ```powershell
 # 1. Capture BEFORE baseline (read-only, zero changes)
-powershell -NoProfile -Scope Process -ExecutionPolicy Bypass -File .\scripts\1_diagnose_readonly.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\1_diagnose_readonly.ps1
 
 # 2. Preview safe optimization (DryRun by default)
-powershell -NoProfile -Scope Process -ExecutionPolicy Bypass -File .\scripts\2_safe_optimize.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\2_safe_optimize.ps1
 
 # 3. Apply after owner approval (Admin PowerShell recommended for DISM/SFC/TRIM/Restore Point)
-powershell -NoProfile -Scope Process -ExecutionPolicy Bypass -File .\scripts\2_safe_optimize.ps1 -Apply -RunIntegrityChecks -RunTrim
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\2_safe_optimize.ps1 -Apply -RunIntegrityChecks -RunTrim
 
 # 4. Verify ZERO degradation with AFTER comparison
-powershell -NoProfile -Scope Process -ExecutionPolicy Bypass -File .\scripts\1_diagnose_readonly.ps1 -CompareWith .\reports\diagnostic_YYYYMMDD_HHMMSS.json
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\1_diagnose_readonly.ps1 -CompareWith .\reports\diagnostic_YYYYMMDD_HHMMSS.json
 
 # 5. Prepare for official Windows 10/11 upgrade or clean reinstall
-powershell -NoProfile -Scope Process -ExecutionPolicy Bypass -File .\scripts\3_windows_upgrade_prep.ps1 -ExportDrivers
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\3_windows_upgrade_prep.ps1 -ExportDrivers
 ```
 
 *(Note: If a corporate laptop blocks unsigned local scripts via Group Policy, stop and inspect the policy with IT — do not bypass official organizational controls. Windows Defender / SmartScreen remain fully active.)*

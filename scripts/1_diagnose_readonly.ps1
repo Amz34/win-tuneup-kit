@@ -267,7 +267,7 @@ $startupLines
 
 ## Recommended Next Step (Least Privilege)
 1. Preview safe cleanup (DryRun default, makes zero changes):
-   ``powershell -NoProfile -Scope Process -ExecutionPolicy Bypass -File .\scripts\2_safe_optimize.ps1``
+   ``powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\2_safe_optimize.ps1``
 2. Apply only after approval:
    ``powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\2_safe_optimize.ps1 -Apply``
 3. Run again with ``-CompareWith "$jsonPath"`` to verify zero degradation.
