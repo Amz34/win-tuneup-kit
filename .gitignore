@@ -1,0 +1,11 @@
+# Generated reports and backups
+reports/
+driver-backup/
+*.log
+*.html
+*.json
+
+# Local environment files
+.env
+.env.*
+*.local
